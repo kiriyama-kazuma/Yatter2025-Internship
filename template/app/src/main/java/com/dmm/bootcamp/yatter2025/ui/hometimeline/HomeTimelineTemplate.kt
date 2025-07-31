@@ -36,6 +36,7 @@ fun HomeTimelineTemplate(
     isRefreshing: Boolean,
     onRefresh: () -> Unit,
     onClickPost: () -> Unit,
+    onClickYweet: (String) -> Unit,
 ) {
     val pullRefreshState = rememberPullRefreshState(isRefreshing, onRefresh)
     Scaffold(
@@ -69,6 +70,7 @@ fun HomeTimelineTemplate(
                 items(yweetList) { yweet ->
                     YweetRow(
                         yweetBindingModel = yweet,
+                        onClickYweet = onClickYweet,
                     )
                 }
             }
@@ -114,6 +116,7 @@ private fun HomeTimelineTemplatePreview() {
                 isRefreshing = false,
                 onRefresh = {},
                 onClickPost = {},
+                onClickYweet = {},
             )
         }
     }

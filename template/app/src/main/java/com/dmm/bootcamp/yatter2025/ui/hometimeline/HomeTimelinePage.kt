@@ -34,5 +34,6 @@ fun HomeTimelinePage(
         isRefreshing = uiState.isRefreshing,
         onRefresh = homeTimelineViewModel::onRefresh,
         onClickPost = homeTimelineViewModel::onClickPost,
+        onClickYweet = homeTimelineViewModel::onClickYweet,
     )
 } 

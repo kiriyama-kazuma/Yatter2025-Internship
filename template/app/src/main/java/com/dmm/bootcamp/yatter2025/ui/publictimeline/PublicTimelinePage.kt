@@ -34,5 +34,6 @@ fun PublicTimelinePage(
         isRefreshing = uiState.isRefreshing,
         onRefresh = publicTimelineViewModel::onRefresh,
         onClickPost = publicTimelineViewModel::onClickPost,
+        onClickYweet = publicTimelineViewModel::onClickYweet,
     )
 }

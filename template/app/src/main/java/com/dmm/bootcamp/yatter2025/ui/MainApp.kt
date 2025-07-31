@@ -14,6 +14,7 @@ import com.dmm.bootcamp.yatter2025.ui.login.LoginDestination
 import com.dmm.bootcamp.yatter2025.ui.post.PostDestination
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineDestination
 import com.dmm.bootcamp.yatter2025.ui.register.RegisterDestination
+import com.dmm.bootcamp.yatter2025.ui.yweetdetail.YweetDetailDestination
 import org.koin.androidx.compose.getViewModel
 
 val LocalNavController = compositionLocalOf<NavController> {
@@ -46,6 +47,7 @@ fun MainApp(
                 PublicTimelineDestination.createNode(this)
                 PostDestination.createNode(this)
                 RegisterDestination.createNode(this)
+                YweetDetailDestination.createNode(this)
             }
         }
     }

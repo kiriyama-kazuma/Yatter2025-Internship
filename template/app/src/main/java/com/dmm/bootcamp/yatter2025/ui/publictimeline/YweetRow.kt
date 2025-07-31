@@ -1,5 +1,6 @@
 package com.dmm.bootcamp.yatter2025.ui.publictimeline
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,10 +39,12 @@ import com.dmm.bootcamp.yatter2025.ui.theme.Yatter2025Theme
 fun YweetRow(
     yweetBindingModel: YweetBindingModel,
     modifier: Modifier = Modifier,
+    onClickYweet: (String) -> Unit = {},
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .clickable { onClickYweet(yweetBindingModel.id) }
             .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

@@ -16,8 +16,14 @@ class YweetRepositoryImpl(
   private val yatterApi: YatterApi,
   private val tokenProvider: TokenProvider,
 ) : YweetRepository {
-  override suspend fun findById(id: YweetId): Yweet? {
-    TODO("Not yet implemented")
+  override suspend fun findById(id: YweetId): Yweet? = withContext(IO) {
+    try {
+      val yweetJson = yatterApi.getYweetById(id.value)
+      YweetConverter.convertToDomainModel(yweetJson)
+    } catch (e: Exception) {
+      // ツイートが見つからない場合やエラーの場合はnullを返す
+      null
+    }
   }
 
   override suspend fun findAllPublic(): List<Yweet> = withContext(IO) {

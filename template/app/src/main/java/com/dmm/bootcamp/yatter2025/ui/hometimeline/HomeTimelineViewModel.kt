@@ -6,6 +6,7 @@ import com.dmm.bootcamp.yatter2025.common.navigation.Destination
 import com.dmm.bootcamp.yatter2025.domain.repository.YweetRepository
 import com.dmm.bootcamp.yatter2025.ui.post.PostDestination
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.bindingmodel.converter.YweetConverter
+import com.dmm.bootcamp.yatter2025.ui.yweetdetail.YweetDetailDestination
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,6 +41,10 @@ class HomeTimelineViewModel(
 
     fun onClickPost() {
         _destination.value = PostDestination()
+    }
+
+    fun onClickYweet(yweetId: String) {
+        _destination.value = YweetDetailDestination(yweetId)
     }
 
     fun onCompleteNavigation() {
