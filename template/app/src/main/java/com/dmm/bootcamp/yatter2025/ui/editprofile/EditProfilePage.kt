@@ -30,10 +30,14 @@ fun EditProfilePage(
     
     EditProfileTemplate(
         editProfileBindingModel = uiState.editProfileBindingModel,
+        selectedAvatarUri = uiState.selectedAvatarUri,
+        selectedHeaderUri = uiState.selectedHeaderUri,
         isLoading = uiState.isLoading,
         isUpdateEnabled = uiState.isUpdateEnabled,
         onChangedDisplayName = editProfileViewModel::onChangedDisplayName,
         onChangedNote = editProfileViewModel::onChangedNote,
+        onAvatarSelected = editProfileViewModel::onAvatarSelected,
+        onHeaderSelected = editProfileViewModel::onHeaderSelected,
         onClickUpdate = editProfileViewModel::onClickUpdate,
         onClickCancel = editProfileViewModel::onClickCancel,
     )

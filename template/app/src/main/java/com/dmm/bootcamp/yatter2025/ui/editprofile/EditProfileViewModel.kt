@@ -1,19 +1,25 @@
 package com.dmm.bootcamp.yatter2025.ui.editprofile
 
+import android.content.Context
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dmm.bootcamp.yatter2025.common.navigation.Destination
 import com.dmm.bootcamp.yatter2025.common.navigation.PopBackDestination
 import com.dmm.bootcamp.yatter2025.domain.repository.UserRepository
+import com.dmm.bootcamp.yatter2025.infra.domain.repository.UserRepositoryImpl
 import com.dmm.bootcamp.yatter2025.ui.editprofile.bindingmodel.EditProfileBindingModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
+import java.io.FileOutputStream
 
 class EditProfileViewModel(
     private val userRepository: UserRepository,
+    private val context: Context,
 ) : ViewModel() {
     
     private val _uiState: MutableStateFlow<EditProfileUiState> = MutableStateFlow(EditProfileUiState.empty())
@@ -60,6 +66,24 @@ class EditProfileViewModel(
         }
     }
     
+    fun onAvatarSelected(uri: Uri) {
+        _uiState.update { 
+            it.copy(
+                selectedAvatarUri = uri,
+                isUpdateEnabled = true
+            ) 
+        }
+    }
+    
+    fun onHeaderSelected(uri: Uri) {
+        _uiState.update { 
+            it.copy(
+                selectedHeaderUri = uri,
+                isUpdateEnabled = true
+            ) 
+        }
+    }
+    
     fun onClickUpdate() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
@@ -68,13 +92,32 @@ class EditProfileViewModel(
                 val currentUser = userRepository.findLoginUser(disableCache = false)
                 if (currentUser != null) {
                     val snapBindingModel = _uiState.value.editProfileBindingModel
-                    userRepository.update(
-                        me = currentUser,
-                        newDisplayName = snapBindingModel.displayName.ifBlank { null },
-                        newNote = snapBindingModel.note.ifBlank { null },
-                        newAvatar = null,
-                        newHeader = null
-                    )
+                    val avatarUri = _uiState.value.selectedAvatarUri
+                    val headerUri = _uiState.value.selectedHeaderUri
+                    
+                    // URI からファイルに変換
+                    val avatarFile = avatarUri?.let { uriToFile(it, "avatar") }
+                    val headerFile = headerUri?.let { uriToFile(it, "header") }
+                    
+                    // UserRepositoryImpl の updateWithImages メソッドを使用
+                    if (userRepository is UserRepositoryImpl) {
+                        userRepository.updateWithImages(
+                            me = currentUser,
+                            newDisplayName = snapBindingModel.displayName.ifBlank { null },
+                            newNote = snapBindingModel.note.ifBlank { null },
+                            avatarFile = avatarFile,
+                            headerFile = headerFile
+                        )
+                    } else {
+                        // フォールバック: テキストのみ更新
+                        userRepository.update(
+                            me = currentUser,
+                            newDisplayName = snapBindingModel.displayName.ifBlank { null },
+                            newNote = snapBindingModel.note.ifBlank { null },
+                            newAvatar = null,
+                            newHeader = null
+                        )
+                    }
                     
                     _destination.value = PopBackDestination
                 }
@@ -92,5 +135,21 @@ class EditProfileViewModel(
     
     fun onCompleteNavigation() {
         _destination.value = null
+    }
+    
+    private fun uriToFile(uri: Uri, prefix: String): File? {
+        return try {
+            val inputStream = context.contentResolver.openInputStream(uri)
+            val file = File(context.cacheDir, "${prefix}_${System.currentTimeMillis()}.jpg")
+            val outputStream = FileOutputStream(file)
+            
+            inputStream?.copyTo(outputStream)
+            inputStream?.close()
+            outputStream.close()
+            
+            file
+        } catch (e: Exception) {
+            null
+        }
     }
 }

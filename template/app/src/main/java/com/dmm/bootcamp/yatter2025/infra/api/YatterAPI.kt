@@ -2,6 +2,7 @@ package com.dmm.bootcamp.yatter2025.infra.api
 
 import com.dmm.bootcamp.yatter2025.infra.api.json.UserJson
 import com.dmm.bootcamp.yatter2025.infra.api.json.CreateUserJson
+import com.dmm.bootcamp.yatter2025.infra.api.json.ImageUploadJson
 import com.dmm.bootcamp.yatter2025.infra.api.json.LoginRequestBodyJson
 import com.dmm.bootcamp.yatter2025.infra.api.json.LoginResponseJson
 import com.dmm.bootcamp.yatter2025.infra.api.json.PostYweetJson
@@ -56,6 +57,13 @@ interface YatterApi {
     @Header("Authentication") token: String,
     @Query("username") username: String
   ): List<RelationshipJson>
+
+  @Multipart
+  @POST("images")
+  suspend fun uploadImage(
+    @Header("Authentication") token: String,
+    @Part file: MultipartBody.Part
+  ): ImageUploadJson
 
   @Multipart
   @POST("users/update_credentials")

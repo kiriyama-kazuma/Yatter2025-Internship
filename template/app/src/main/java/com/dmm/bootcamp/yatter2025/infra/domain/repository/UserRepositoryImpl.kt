@@ -13,8 +13,12 @@ import com.dmm.bootcamp.yatter2025.infra.domain.converter.UserConverter
 import com.dmm.bootcamp.yatter2025.infra.pref.LoginUserPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.HttpException
+import java.io.File
 import java.net.URL
 
 class UserRepositoryImpl(
@@ -76,15 +80,62 @@ class UserRepositoryImpl(
     val displayNameBody = newDisplayName?.toRequestBody()
     val noteBody = newNote?.toRequestBody()
     
-    // TODO: avatar と header の実装は将来的に追加
-    // 現在はテキストフィールドのみサポート
+    val userJson = yatterApi.updateCredentials(
+      token = tokenProvider.provide(),
+      displayName = displayNameBody,
+      note = noteBody,
+      avatar = null, // 現在は未実装
+      header = null  // 現在は未実装
+    )
+    
+    val updatedUser = UserConverter.convertToDomainModel(userJson)
+    // キャッシュを更新
+    userCache[me.username] = updatedUser
+    updatedUser
+  }
+
+  // 画像ファイルをアップロードしてURLを取得
+  suspend fun uploadImage(imageFile: File): String = withContext(Dispatchers.IO) {
+    val requestFile = imageFile.asRequestBody("image/*".toMediaTypeOrNull())
+    val body = MultipartBody.Part.createFormData("file", imageFile.name, requestFile)
+    
+    val response = yatterApi.uploadImage(
+      token = tokenProvider.provide(),
+      file = body
+    )
+    
+    response.imageUrl
+  }
+
+  // 画像ファイル付きでプロフィールを更新
+  suspend fun updateWithImages(
+    me: User,
+    newDisplayName: String?,
+    newNote: String?,
+    avatarFile: File?,
+    headerFile: File?
+  ): User = withContext(Dispatchers.IO) {
+    val displayNameBody = newDisplayName?.toRequestBody()
+    val noteBody = newNote?.toRequestBody()
+    
+    // アバター画像をアップロード
+    val avatarPart = avatarFile?.let { file ->
+      val requestFile = file.asRequestBody("image/*".toMediaTypeOrNull())
+      MultipartBody.Part.createFormData("avatar", file.name, requestFile)
+    }
+    
+    // ヘッダー画像をアップロード
+    val headerPart = headerFile?.let { file ->
+      val requestFile = file.asRequestBody("image/*".toMediaTypeOrNull())
+      MultipartBody.Part.createFormData("header", file.name, requestFile)
+    }
     
     val userJson = yatterApi.updateCredentials(
       token = tokenProvider.provide(),
       displayName = displayNameBody,
       note = noteBody,
-      avatar = null,
-      header = null
+      avatar = avatarPart,
+      header = headerPart
     )
     
     val updatedUser = UserConverter.convertToDomainModel(userJson)
