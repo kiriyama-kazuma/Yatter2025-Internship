@@ -9,6 +9,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import com.dmm.bootcamp.yatter2025.ui.editprofile.EditProfileDestination
 import com.dmm.bootcamp.yatter2025.ui.hometimeline.HomeTimelineDestination
 import com.dmm.bootcamp.yatter2025.ui.login.LoginDestination
 import com.dmm.bootcamp.yatter2025.ui.post.PostDestination
@@ -51,6 +52,7 @@ fun MainApp(
                 PostDestination.createNode(this)
                 RegisterDestination.createNode(this)
                 ProfileDestination.createNode(this)
+                EditProfileDestination.createNode(this)
                 YweetDetailDestination.createNode(this)
             }
         }

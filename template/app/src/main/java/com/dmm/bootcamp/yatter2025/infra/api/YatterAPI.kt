@@ -5,11 +5,17 @@ import com.dmm.bootcamp.yatter2025.infra.api.json.CreateUserJson
 import com.dmm.bootcamp.yatter2025.infra.api.json.LoginRequestBodyJson
 import com.dmm.bootcamp.yatter2025.infra.api.json.LoginResponseJson
 import com.dmm.bootcamp.yatter2025.infra.api.json.PostYweetJson
+import com.dmm.bootcamp.yatter2025.infra.api.json.RelationshipJson
+import com.dmm.bootcamp.yatter2025.infra.api.json.UpdateCredentialsJson
 import com.dmm.bootcamp.yatter2025.infra.api.json.YweetJson
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -43,6 +49,22 @@ interface YatterApi {
   @GET("users/{username}")
   suspend fun getUserByUsername(
     @Path("username") username: String
+  ): UserJson
+
+  @GET("users/relationships")
+  suspend fun getRelationships(
+    @Header("Authentication") token: String,
+    @Query("username") username: String
+  ): List<RelationshipJson>
+
+  @Multipart
+  @POST("users/update_credentials")
+  suspend fun updateCredentials(
+    @Header("Authentication") token: String,
+    @Part("display_name") displayName: RequestBody?,
+    @Part("note") note: RequestBody?,
+    @Part avatar: MultipartBody.Part?,
+    @Part header: MultipartBody.Part?
   ): UserJson
 
   @POST("yweets")

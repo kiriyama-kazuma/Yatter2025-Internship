@@ -1,6 +1,7 @@
 package com.dmm.bootcamp.yatter2025.infra.domain.repository
 
 import android.util.Log
+import com.dmm.bootcamp.yatter2025.auth.TokenProvider
 import com.dmm.bootcamp.yatter2025.domain.model.User
 import com.dmm.bootcamp.yatter2025.domain.model.Password
 import com.dmm.bootcamp.yatter2025.domain.model.Username
@@ -12,12 +13,14 @@ import com.dmm.bootcamp.yatter2025.infra.domain.converter.UserConverter
 import com.dmm.bootcamp.yatter2025.infra.pref.LoginUserPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.HttpException
 import java.net.URL
 
 class UserRepositoryImpl(
   private val yatterApi: YatterApi,
   private val getLoginUsernameService: GetLoginUsernameService,
+  private val tokenProvider: TokenProvider,
 ) : UserRepository {
   private val userCache: MutableMap<Username, User> = mutableMapOf()
 
@@ -69,8 +72,25 @@ class UserRepositoryImpl(
     newNote: String?,
     newAvatar: URL?,
     newHeader: URL?
-  ): User {
-    TODO("Not yet implemented")
+  ): User = withContext(Dispatchers.IO) {
+    val displayNameBody = newDisplayName?.toRequestBody()
+    val noteBody = newNote?.toRequestBody()
+    
+    // TODO: avatar と header の実装は将来的に追加
+    // 現在はテキストフィールドのみサポート
+    
+    val userJson = yatterApi.updateCredentials(
+      token = tokenProvider.provide(),
+      displayName = displayNameBody,
+      note = noteBody,
+      avatar = null,
+      header = null
+    )
+    
+    val updatedUser = UserConverter.convertToDomainModel(userJson)
+    // キャッシュを更新
+    userCache[me.username] = updatedUser
+    updatedUser
   }
 
   override suspend fun followings(): List<User> {

@@ -36,5 +36,6 @@ fun ProfilePage(
         onClickBack = { navController.popBackStack() },
         onRefresh = profileViewModel::onRefresh,
         onClickYweet = profileViewModel::onClickYweet,
+        onClickEdit = profileViewModel::onClickEdit,
     )
 }

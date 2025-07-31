@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.dmm.bootcamp.yatter2025.common.navigation.Destination
 import com.dmm.bootcamp.yatter2025.domain.repository.UserRepository
 import com.dmm.bootcamp.yatter2025.domain.repository.YweetRepository
+import com.dmm.bootcamp.yatter2025.ui.editprofile.EditProfileDestination
 import com.dmm.bootcamp.yatter2025.ui.profile.bindingmodel.converter.UserConverter
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.bindingmodel.converter.YweetConverter
 import com.dmm.bootcamp.yatter2025.ui.yweetdetail.YweetDetailDestination
@@ -87,6 +88,10 @@ class ProfileViewModel(
     
     fun onClickYweet(yweetId: String) {
         _destination.value = YweetDetailDestination(yweetId)
+    }
+    
+    fun onClickEdit() {
+        _destination.value = EditProfileDestination()
     }
     
     fun onCompleteNavigation() {

@@ -2,6 +2,7 @@ package com.dmm.bootcamp.yatter2025.di
 
 import com.dmm.bootcamp.yatter2025.domain.model.YweetId
 import com.dmm.bootcamp.yatter2025.ui.MainViewModel
+import com.dmm.bootcamp.yatter2025.ui.editprofile.EditProfileViewModel
 import com.dmm.bootcamp.yatter2025.ui.hometimeline.HomeTimelineViewModel
 import com.dmm.bootcamp.yatter2025.ui.login.LoginViewModel
 import com.dmm.bootcamp.yatter2025.ui.post.PostViewModel
@@ -22,5 +23,6 @@ internal val viewModelModule = module {
   viewModel { RegisterViewModel(get()) }
   viewModel { LoginViewModel(get()) }
   viewModel { ProfileViewModel(get(), get()) }
+  viewModel { EditProfileViewModel(get()) }
   viewModel { (yweetId: String) -> YweetDetailViewModel(YweetId(yweetId), get()) }
 }

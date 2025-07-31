@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.Button
 import androidx.compose.material.Card
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Divider
@@ -52,6 +53,7 @@ fun ProfileTemplate(
     onClickBack: () -> Unit,
     onRefresh: () -> Unit,
     onClickYweet: (String) -> Unit,
+    onClickEdit: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -92,6 +94,7 @@ fun ProfileTemplate(
                         item {
                             ProfileContent(
                                 profile = profile,
+                                onClickEdit = onClickEdit,
                                 modifier = Modifier.fillMaxWidth()
                             )
                         }
@@ -144,6 +147,7 @@ fun ProfileTemplate(
 @Composable
 private fun ProfileContent(
     profile: ProfileBindingModel,
+    onClickEdit: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -181,7 +185,7 @@ private fun ProfileContent(
             
             Spacer(modifier = Modifier.width(16.dp))
             
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 // 表示名
                 Text(
                     text = profile.displayName ?: profile.username,
@@ -195,6 +199,11 @@ private fun ProfileContent(
                     style = MaterialTheme.typography.body2,
                     color = Color.Gray
                 )
+            }
+            
+            // 編集ボタン
+            Button(onClick = onClickEdit) {
+                Text("編集")
             }
         }
         
@@ -271,7 +280,8 @@ private fun ProfileTemplatePreview() {
                 isError = false,
                 onClickBack = {},
                 onRefresh = {},
-                onClickYweet = {}
+                onClickYweet = {},
+                onClickEdit = {}
             )
         }
     }
