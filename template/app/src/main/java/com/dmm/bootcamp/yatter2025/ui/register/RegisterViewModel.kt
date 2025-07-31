@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.dmm.bootcamp.yatter2025.common.navigation.Destination
 import com.dmm.bootcamp.yatter2025.domain.model.Password
 import com.dmm.bootcamp.yatter2025.domain.model.Username
-import com.dmm.bootcamp.yatter2025.ui.hometimeline.HomeTimelineDestination
+import com.dmm.bootcamp.yatter2025.ui.timelinetab.TimelineTabDestination
 import com.dmm.bootcamp.yatter2025.usecase.register.RegisterUserUseCase
 import com.dmm.bootcamp.yatter2025.usecase.register.RegisterUserUseCaseResult
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -60,7 +60,7 @@ class RegisterViewModel(
                 )
             ) {
                 is RegisterUserUseCaseResult.Success -> {
-                    _destination.value = HomeTimelineDestination()
+                    _destination.value = TimelineTabDestination()
                 }
                 
                 is RegisterUserUseCaseResult.Failure -> {

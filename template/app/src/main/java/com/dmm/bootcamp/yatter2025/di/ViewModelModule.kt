@@ -7,6 +7,7 @@ import com.dmm.bootcamp.yatter2025.ui.login.LoginViewModel
 import com.dmm.bootcamp.yatter2025.ui.post.PostViewModel
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineViewModel
 import com.dmm.bootcamp.yatter2025.ui.register.RegisterViewModel
+import com.dmm.bootcamp.yatter2025.ui.timelinetab.TimelineTabViewModel
 import com.dmm.bootcamp.yatter2025.ui.yweetdetail.YweetDetailViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
@@ -15,6 +16,7 @@ internal val viewModelModule = module {
   viewModel { MainViewModel(get()) }
   viewModel { HomeTimelineViewModel(get()) }
   viewModel { PublicTimelineViewModel(get()) }
+  viewModel { TimelineTabViewModel(get(), get()) }
   viewModel { PostViewModel(get(), get()) }
   viewModel { RegisterViewModel(get()) }
   viewModel { LoginViewModel(get()) }
