@@ -16,17 +16,7 @@ class TimelineTabViewModel(
     
     private val _uiState: MutableStateFlow<TimelineTabUiState> = MutableStateFlow(TimelineTabUiState.empty())
     val uiState: StateFlow<TimelineTabUiState> = _uiState.asStateFlow()
-    
-    // destination is handled by getCurrentDestination() method
-    
-    fun onCreate() {
-        // 初回表示時に現在選択されているタブのデータを読み込む
-        when (_uiState.value.selectedTab) {
-            TabType.HOME -> homeTimelineViewModel.onResume()
-            TabType.PUBLIC -> publicTimelineViewModel.onResume()
-        }
-    }
-    
+
     fun onTabSelected(tabType: TabType) {
         _uiState.update { it.copy(selectedTab = tabType) }
         // タブ切り替え時に新しく選択されたタブのデータを読み込む

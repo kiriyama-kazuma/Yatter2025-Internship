@@ -26,11 +26,7 @@ fun TimelineTabPage(
         }
     }
     
-    LifecycleEventEffect(event = Lifecycle.Event.ON_CREATE) {
-        timelineTabViewModel.onCreate()
-    }
-    
-    LifecycleEventEffect(event = Lifecycle.Event.ON_RESUME) {
+    LaunchedEffect(tabUiState.selectedTab) {
         when (tabUiState.selectedTab) {
             TabType.HOME -> timelineTabViewModel.homeTimelineViewModel.onResume()
             TabType.PUBLIC -> timelineTabViewModel.publicTimelineViewModel.onResume()
