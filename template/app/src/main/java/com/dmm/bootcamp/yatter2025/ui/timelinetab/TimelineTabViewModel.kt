@@ -3,6 +3,7 @@ package com.dmm.bootcamp.yatter2025.ui.timelinetab
 import androidx.lifecycle.ViewModel
 import com.dmm.bootcamp.yatter2025.common.navigation.Destination
 import com.dmm.bootcamp.yatter2025.ui.hometimeline.HomeTimelineViewModel
+import com.dmm.bootcamp.yatter2025.ui.profile.ProfileDestination
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,6 +17,9 @@ class TimelineTabViewModel(
     
     private val _uiState: MutableStateFlow<TimelineTabUiState> = MutableStateFlow(TimelineTabUiState.empty())
     val uiState: StateFlow<TimelineTabUiState> = _uiState.asStateFlow()
+    
+    private val _destination = MutableStateFlow<Destination?>(null)
+    val destination: StateFlow<Destination?> = _destination.asStateFlow()
 
     fun onTabSelected(tabType: TabType) {
         _uiState.update { it.copy(selectedTab = tabType) }
@@ -26,11 +30,12 @@ class TimelineTabViewModel(
         }
     }
     
+    fun onClickProfile() {
+        _destination.value = ProfileDestination()
+    }
+    
     fun onCompleteNavigation() {
-        when (_uiState.value.selectedTab) {
-            TabType.HOME -> homeTimelineViewModel.onCompleteNavigation()
-            TabType.PUBLIC -> publicTimelineViewModel.onCompleteNavigation()
-        }
+        _destination.value = null
     }
     
     fun getCurrentDestination(): StateFlow<Destination?> {

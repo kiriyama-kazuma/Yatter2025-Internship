@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import com.dmm.bootcamp.yatter2025.ui.hometimeline.HomeTimelineDestination
 import com.dmm.bootcamp.yatter2025.ui.login.LoginDestination
 import com.dmm.bootcamp.yatter2025.ui.post.PostDestination
+import com.dmm.bootcamp.yatter2025.ui.profile.ProfileDestination
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineDestination
 import com.dmm.bootcamp.yatter2025.ui.register.RegisterDestination
 import com.dmm.bootcamp.yatter2025.ui.timelinetab.TimelineTabDestination
@@ -49,8 +50,9 @@ fun MainApp(
                 PublicTimelineDestination.createNode(this)
                 PostDestination.createNode(this)
                 RegisterDestination.createNode(this)
+                ProfileDestination.createNode(this)
                 YweetDetailDestination.createNode(this)
             }
         }
     }
-} 
+}

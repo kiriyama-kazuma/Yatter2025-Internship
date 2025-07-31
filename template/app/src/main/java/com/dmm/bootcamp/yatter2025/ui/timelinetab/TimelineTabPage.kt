@@ -16,13 +16,26 @@ fun TimelineTabPage(
     val tabUiState by timelineTabViewModel.uiState.collectAsStateWithLifecycle()
     val homeUiState by timelineTabViewModel.homeTimelineViewModel.uiState.collectAsStateWithLifecycle()
     val publicUiState by timelineTabViewModel.publicTimelineViewModel.uiState.collectAsStateWithLifecycle()
-    val destination by timelineTabViewModel.getCurrentDestination().collectAsStateWithLifecycle()
+    val timelineTabDestination by timelineTabViewModel.destination.collectAsStateWithLifecycle()
+    val currentTabDestination by timelineTabViewModel.getCurrentDestination().collectAsStateWithLifecycle()
     val navController = LocalNavController.current
     
-    LaunchedEffect(destination) {
-        destination?.let {
+    // TimelineTabViewModel自体のナビゲーション（プロフィール画面など）
+    LaunchedEffect(timelineTabDestination) {
+        timelineTabDestination?.let {
             it.navigate(navController)
             timelineTabViewModel.onCompleteNavigation()
+        }
+    }
+    
+    // 各タブのナビゲーション（投稿画面、詳細画面など）
+    LaunchedEffect(currentTabDestination) {
+        currentTabDestination?.let {
+            it.navigate(navController)
+            when (tabUiState.selectedTab) {
+                TabType.HOME -> timelineTabViewModel.homeTimelineViewModel.onCompleteNavigation()
+                TabType.PUBLIC -> timelineTabViewModel.publicTimelineViewModel.onCompleteNavigation()
+            }
         }
     }
     
@@ -48,5 +61,6 @@ fun TimelineTabPage(
             TabType.HOME -> timelineTabViewModel.homeTimelineViewModel::onClickYweet
             TabType.PUBLIC -> timelineTabViewModel.publicTimelineViewModel::onClickYweet
         },
+        onClickProfile = timelineTabViewModel::onClickProfile,
     )
 }

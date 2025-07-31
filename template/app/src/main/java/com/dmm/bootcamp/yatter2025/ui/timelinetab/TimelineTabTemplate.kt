@@ -3,10 +3,15 @@ package com.dmm.bootcamp.yatter2025.ui.timelinetab
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
 import androidx.compose.material.Surface
 import androidx.compose.material.Tab
 import androidx.compose.material.TabRow
 import androidx.compose.material.Text
+import androidx.compose.material.TopAppBar
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,8 +32,23 @@ fun TimelineTabTemplate(
     onPublicRefresh: () -> Unit,
     onClickPost: () -> Unit,
     onClickYweet: (String) -> Unit,
+    onClickProfile: () -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
+        // トップバー
+        TopAppBar(
+            title = { Text("Yatter") },
+            actions = {
+                IconButton(onClick = onClickProfile) {
+                    Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = "プロフィール"
+                    )
+                }
+            }
+        )
+        
+        // タブロウ
         TabRow(
             selectedTabIndex = when (selectedTab) {
                 TabType.HOME -> 0
@@ -47,6 +67,7 @@ fun TimelineTabTemplate(
             )
         }
         
+        // タブコンテンツ
         when (selectedTab) {
             TabType.HOME -> {
                 HomeTimelineTemplate(
@@ -86,6 +107,7 @@ private fun TimelineTabTemplatePreview() {
                 onPublicRefresh = {},
                 onClickPost = {},
                 onClickYweet = {},
+                onClickProfile = {},
             )
         }
     }
