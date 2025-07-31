@@ -74,6 +74,7 @@ dependencies {
   implementation(libs.koin.androidx.compose)
   implementation(libs.coil.compose)
   implementation(libs.androidx.core.splashscreen)
+  implementation("androidx.core:core-splashscreen:1.0.0")
 
   testImplementation(libs.junit)
   testImplementation(libs.mockk)

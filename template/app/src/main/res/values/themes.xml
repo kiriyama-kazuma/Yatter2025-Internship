@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Yatter2025" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
+    <!-- スプラッシュスクリーン用のテーマ -->
+    <style name="AppTheme.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/baseline_airline_seat_recline_extra_24</item>
+        <item name="postSplashScreenTheme">@style/Theme.Yatter2025</item>
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+    </style>
+
+    <!-- メインアプリケーションのテーマ -->
+    <style name="Theme.Yatter2025" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- カスタムカラー設定などがあれば追加 -->
+    </style>
+
 </resources>

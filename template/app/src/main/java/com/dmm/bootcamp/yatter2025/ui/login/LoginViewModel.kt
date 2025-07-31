@@ -61,7 +61,11 @@ class LoginViewModel(
                 )
             ) {
                 is LoginUseCaseResult.Success -> {
-                    _destination.value = TimelineTabDestination()
+                    _destination.value = TimelineTabDestination {
+                        popUpTo(LoginDestination().route) {
+                            inclusive = true
+                        }
+                    }
                 }
                 
                 is LoginUseCaseResult.Failure -> {
