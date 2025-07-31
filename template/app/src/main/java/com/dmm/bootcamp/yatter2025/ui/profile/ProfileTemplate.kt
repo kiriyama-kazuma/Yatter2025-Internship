@@ -11,11 +11,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
 import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material.Divider
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
@@ -37,16 +38,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.dmm.bootcamp.yatter2025.ui.profile.bindingmodel.ProfileBindingModel
+import com.dmm.bootcamp.yatter2025.ui.publictimeline.YweetRow
+import com.dmm.bootcamp.yatter2025.ui.publictimeline.bindingmodel.YweetBindingModel
 import com.dmm.bootcamp.yatter2025.ui.theme.Yatter2025Theme
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun ProfileTemplate(
     profile: ProfileBindingModel?,
+    yweetList: List<YweetBindingModel>,
     isLoading: Boolean,
     isError: Boolean,
     onClickBack: () -> Unit,
     onRefresh: () -> Unit,
+    onClickYweet: (String) -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -81,10 +86,55 @@ fun ProfileTemplate(
                     )
                 }
                 profile != null -> {
-                    ProfileContent(
-                        profile = profile,
+                    LazyColumn(
                         modifier = Modifier.fillMaxSize()
-                    )
+                    ) {
+                        item {
+                            ProfileContent(
+                                profile = profile,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                        
+                        item {
+                            Divider(
+                                modifier = Modifier.padding(vertical = 8.dp),
+                                color = Color.Gray,
+                                thickness = 1.dp
+                            )
+                        }
+                        
+                        item {
+                            Text(
+                                text = "ツイート",
+                                style = MaterialTheme.typography.h6,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                            )
+                        }
+                        
+                        if (yweetList.isEmpty()) {
+                            item {
+                                Text(
+                                    text = "ツイートがありません",
+                                    style = MaterialTheme.typography.body2,
+                                    color = Color.Gray,
+                                    modifier = Modifier.padding(16.dp)
+                                )
+                            }
+                        } else {
+                            items(yweetList) { yweet ->
+                                YweetRow(
+                                    yweetBindingModel = yweet,
+                                    onClickYweet = onClickYweet
+                                )
+                                Divider(
+                                    color = Color.LightGray,
+                                    thickness = 0.5.dp
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -97,9 +147,7 @@ private fun ProfileContent(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+        modifier = modifier.padding(16.dp)
     ) {
         // ヘッダー画像
         profile.header?.let { headerUrl ->
@@ -218,10 +266,12 @@ private fun ProfileTemplatePreview() {
                     followingCount = 100,
                     followerCount = 200
                 ),
+                yweetList = emptyList(),
                 isLoading = false,
                 isError = false,
                 onClickBack = {},
-                onRefresh = {}
+                onRefresh = {},
+                onClickYweet = {}
             )
         }
     }
