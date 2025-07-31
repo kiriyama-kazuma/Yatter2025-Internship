@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dmm.bootcamp.yatter2025.common.navigation.Destination
 import com.dmm.bootcamp.yatter2025.domain.service.CheckLoginService
+import com.dmm.bootcamp.yatter2025.ui.hometimeline.HomeTimelineDestination
 import com.dmm.bootcamp.yatter2025.ui.login.LoginDestination
-import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineDestination
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,7 +21,7 @@ class MainViewModel(
     fun onCreate() {
         viewModelScope.launch {
             if (checkLoginService.execute()) {
-                _startDestination.value = PublicTimelineDestination()
+                _startDestination.value = HomeTimelineDestination()
             } else {
                 _startDestination.value = LoginDestination()
             }

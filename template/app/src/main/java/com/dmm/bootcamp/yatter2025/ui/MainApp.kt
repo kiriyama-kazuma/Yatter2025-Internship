@@ -9,9 +9,11 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import com.dmm.bootcamp.yatter2025.ui.hometimeline.HomeTimelineDestination
 import com.dmm.bootcamp.yatter2025.ui.login.LoginDestination
 import com.dmm.bootcamp.yatter2025.ui.post.PostDestination
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineDestination
+import com.dmm.bootcamp.yatter2025.ui.register.RegisterDestination
 import org.koin.androidx.compose.getViewModel
 
 val LocalNavController = compositionLocalOf<NavController> {
@@ -40,8 +42,10 @@ fun MainApp(
                 startDestination = startDestination.route
             ) {
                 LoginDestination.createNode(this)
+                HomeTimelineDestination.createNode(this)
                 PublicTimelineDestination.createNode(this)
                 PostDestination.createNode(this)
+                RegisterDestination.createNode(this)
             }
         }
     }

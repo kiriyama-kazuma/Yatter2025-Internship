@@ -5,7 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.dmm.bootcamp.yatter2025.common.navigation.Destination
 import com.dmm.bootcamp.yatter2025.domain.model.Password
 import com.dmm.bootcamp.yatter2025.domain.model.Username
-import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineDestination
+import com.dmm.bootcamp.yatter2025.ui.hometimeline.HomeTimelineDestination
+import com.dmm.bootcamp.yatter2025.ui.register.RegisterDestination
 import com.dmm.bootcamp.yatter2025.usecase.login.LoginUseCase
 import com.dmm.bootcamp.yatter2025.usecase.login.LoginUseCaseResult
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -60,7 +61,7 @@ class LoginViewModel(
                 )
             ) {
                 is LoginUseCaseResult.Success -> {
-                    _destination.value = PublicTimelineDestination()
+                    _destination.value = HomeTimelineDestination()
                 }
                 
                 is LoginUseCaseResult.Failure -> {
@@ -73,7 +74,7 @@ class LoginViewModel(
     }
     
     fun onClickRegister() {
-        // _destination.value = RegisterUserDestination()
+        _destination.value = RegisterDestination()
     }
     
     fun onCompleteNavigation() {
