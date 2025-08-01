@@ -144,28 +144,22 @@ class UserRepositoryImpl(
     updatedUser
   }
 
-  override suspend fun followings(): List<User> = withContext(Dispatchers.IO) {
+  override suspend fun followings(username: Username): List<User> = withContext(Dispatchers.IO) {
     try {
-      val loginUser = getLoginUsernameService.execute()
-        ?: throw IllegalStateException("User not logged in")
-      
-      val userJsonList = yatterApi.getFollowings(username = loginUser.value)
+      val userJsonList = yatterApi.getFollowings(username = username.value)
       userJsonList.map { UserConverter.convertToDomainModel(it) }
     } catch (e: Exception) {
-      Log.e("UserRepositoryImpl", "Failed to get followings", e)
+      Log.e("UserRepositoryImpl", "Failed to get followings for ${username.value}", e)
       emptyList()
     }
   }
 
-  override suspend fun followers(): List<User> = withContext(Dispatchers.IO) {
+  override suspend fun followers(username: Username): List<User> = withContext(Dispatchers.IO) {
     try {
-      val loginUser = getLoginUsernameService.execute()
-        ?: throw IllegalStateException("User not logged in")
-      
-      val userJsonList = yatterApi.getFollowers(username = loginUser.value)
+      val userJsonList = yatterApi.getFollowers(username = username.value)
       userJsonList.map { UserConverter.convertToDomainModel(it) }
     } catch (e: Exception) {
-      Log.e("UserRepositoryImpl", "Failed to get followers", e)
+      Log.e("UserRepositoryImpl", "Failed to get followers for ${username.value}", e)
       emptyList()
     }
   }
