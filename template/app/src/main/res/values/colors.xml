@@ -1,12 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Monochrome color palette -->
-    <color name="yatter_light_gray">#FFe4e8e8</color>
-    <color name="yatter_medium_gray">#FFc8d0d1</color>
-    <color name="yatter_dark_gray">#FF6b757d</color>
-    <color name="yatter_very_dark">#FF1a1d25</color>
+    <!-- メインカラー（70%使用） - 濃い青ベース -->
+    <color name="primary_blue">#002159</color>
+    <color name="primary_blue_light">#1a3a7a</color>
+    <color name="primary_blue_dark">#001142</color>
     
-    <!-- Standard colors -->
+    <!-- ベースカラー（15%使用） - グレー系 -->
+    <color name="base_gray">#526076</color>
+    <color name="base_gray_light">#7a8394</color>
+    <color name="base_gray_dark">#3d4a5a</color>
+    
+    <!-- アクセントカラー（10%使用） - ピンク -->
+    <color name="accent_pink">#f16f8b</color>
+    <color name="accent_pink_light">#ff9eb3</color>
+    <color name="accent_pink_dark">#d4516f</color>
+    
+    <!-- 強調色（5%使用） - 薄いピンク -->
+    <color name="highlight_pink">#ffb8cd</color>
+    <color name="highlight_pink_light">#ffeaef</color>
+    <color name="highlight_pink_dark">#ff95b8</color>
+    
+    <!-- 基本色 -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="surface_white">#FAFBFC</color>
+    <color name="text_primary">#1C2833</color>
+    <color name="text_secondary">#526076</color>
 </resources>

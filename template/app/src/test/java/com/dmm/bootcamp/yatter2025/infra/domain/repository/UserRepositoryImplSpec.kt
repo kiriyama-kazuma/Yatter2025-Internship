@@ -1,5 +1,6 @@
 package com.dmm.bootcamp.yatter2025.infra.domain.repository
 
+import com.dmm.bootcamp.yatter2025.auth.TokenProvider
 import com.dmm.bootcamp.yatter2025.domain.model.Username
 import com.dmm.bootcamp.yatter2025.domain.service.GetLoginUsernameService
 import com.dmm.bootcamp.yatter2025.infra.api.YatterApi
@@ -16,7 +17,9 @@ import org.junit.Test
 class UserRepositoryImplSpec {
   private val yatterApi = mockk<YatterApi>()
   private val getLoginUsernameService = mockk<GetLoginUsernameService>()
-  private val subject = UserRepositoryImpl(yatterApi, getLoginUsernameService)
+
+  private val tokenProvider = mockk<TokenProvider>(relaxed = true)
+  private val subject = UserRepositoryImpl(yatterApi, getLoginUsernameService, tokenProvider)
 
   @Test
   fun findByUsername() = runTest {

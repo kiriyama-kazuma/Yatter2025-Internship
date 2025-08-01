@@ -7,33 +7,47 @@ import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 
 private val darkColorScheme = darkColors(
-  primary = YatterMediumGray,
-  primaryVariant = YatterDarkGray,
-  secondary = YatterLightGray,
-  secondaryVariant = YatterMediumGray,
-  background = YatterVeryDark,
-  surface = YatterDarkGray,
-  error = YatterError,
-  onPrimary = YatterVeryDark,
-  onSecondary = YatterVeryDark,
-  onBackground = YatterLightGray,
-  onSurface = YatterLightGray,
-  onError = White
+  // メインカラー（70%使用） - 濃い青
+  primary = PrimaryBlueLight,
+  primaryVariant = PrimaryBlueDark,
+  onPrimary = androidx.compose.ui.graphics.Color.White,
+  
+  // アクセントカラー（10%使用） - ピンク
+  secondary = AccentPink,
+  secondaryVariant = AccentPinkDark,
+  onSecondary = androidx.compose.ui.graphics.Color.White,
+  
+  // 背景・サーフェス（15%使用） - グレー系
+  background = BaseGrayDark,
+  surface = BaseGray,
+  onBackground = androidx.compose.ui.graphics.Color.White,
+  onSurface = androidx.compose.ui.graphics.Color.White,
+  
+  // エラー・強調色（5%使用） - 薄いピンク
+  error = HighlightPink,
+  onError = TextPrimary
 )
 
 private val lightColorScheme = lightColors(
-  primary = YatterDarkGray,
-  primaryVariant = YatterVeryDark,
-  secondary = YatterMediumGray,
-  secondaryVariant = YatterDarkGray,
-  background = White,
-  surface = YatterLightGray,
-  error = YatterError,
-  onPrimary = White,
-  onSecondary = YatterVeryDark,
-  onBackground = YatterVeryDark,
-  onSurface = YatterVeryDark,
-  onError = White
+  // メインカラー（70%使用） - 濃い青
+  primary = PrimaryBlue,
+  primaryVariant = PrimaryBlueDark,
+  onPrimary = androidx.compose.ui.graphics.Color.White,
+  
+  // アクセントカラー（10%使用） - ピンク
+  secondary = AccentPink,
+  secondaryVariant = AccentPinkDark,
+  onSecondary = androidx.compose.ui.graphics.Color.White,
+  
+  // 背景・サーフェス（15%使用） - 明るいグレー/白
+  background = SurfaceWhite,
+  surface = androidx.compose.ui.graphics.Color.White,
+  onBackground = TextPrimary,
+  onSurface = TextPrimary,
+  
+  // エラー・強調色（5%使用） - 薄いピンク
+  error = HighlightPink,
+  onError = TextPrimary
 )
 
 @Composable

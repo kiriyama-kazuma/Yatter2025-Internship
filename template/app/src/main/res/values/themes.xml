@@ -3,7 +3,7 @@
 
     <!-- スプラッシュスクリーン用のテーマ -->
     <style name="AppTheme.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/yatter_light_gray</item>
+        <item name="windowSplashScreenBackground">@color/white</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/baseline_airline_seat_recline_extra_24</item>
         <item name="postSplashScreenTheme">@style/Theme.Yatter2025</item>
         <item name="windowSplashScreenAnimationDuration">1000</item>
@@ -11,17 +11,29 @@
 
     <!-- メインアプリケーションのテーマ -->
     <style name="Theme.Yatter2025" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Monochrome color scheme -->
-        <item name="colorPrimary">@color/yatter_dark_gray</item>
-        <item name="colorPrimaryVariant">@color/yatter_very_dark</item>
-        <item name="colorSecondary">@color/yatter_medium_gray</item>
-        <item name="colorSecondaryVariant">@color/yatter_dark_gray</item>
-        <item name="android:colorBackground">@color/white</item>
-        <item name="colorSurface">@color/yatter_light_gray</item>
+        <!-- メインカラー（70%使用） -->
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorPrimaryVariant">@color/primary_blue_dark</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorOnSecondary">@color/yatter_very_dark</item>
-        <item name="colorOnBackground">@color/yatter_very_dark</item>
-        <item name="colorOnSurface">@color/yatter_very_dark</item>
+        
+        <!-- セカンダリ/アクセントカラー（10%使用） -->
+        <item name="colorSecondary">@color/accent_pink</item>
+        <item name="colorSecondaryVariant">@color/accent_pink_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+        
+        <!-- 背景・サーフェス（15%使用） -->
+        <item name="android:colorBackground">@color/surface_white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        
+        <!-- エラー・強調色（5%使用） -->
+        <item name="colorError">@color/highlight_pink</item>
+        <item name="colorOnError">@color/text_primary</item>
+        
+        <!-- その他のカラー -->
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
 </resources>
