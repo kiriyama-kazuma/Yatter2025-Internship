@@ -7,13 +7,33 @@ import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 
 private val darkColorScheme = darkColors(
-  primary = Purple80,
-  secondary = PurpleGrey80,
+  primary = YatterMediumGray,
+  primaryVariant = YatterDarkGray,
+  secondary = YatterLightGray,
+  secondaryVariant = YatterMediumGray,
+  background = YatterVeryDark,
+  surface = YatterDarkGray,
+  error = YatterError,
+  onPrimary = YatterVeryDark,
+  onSecondary = YatterVeryDark,
+  onBackground = YatterLightGray,
+  onSurface = YatterLightGray,
+  onError = White
 )
 
 private val lightColorScheme = lightColors(
-  primary = Purple40,
-  secondary = PurpleGrey40,
+  primary = YatterDarkGray,
+  primaryVariant = YatterVeryDark,
+  secondary = YatterMediumGray,
+  secondaryVariant = YatterDarkGray,
+  background = White,
+  surface = YatterLightGray,
+  error = YatterError,
+  onPrimary = White,
+  onSecondary = YatterVeryDark,
+  onBackground = YatterVeryDark,
+  onSurface = YatterVeryDark,
+  onError = White
 )
 
 @Composable

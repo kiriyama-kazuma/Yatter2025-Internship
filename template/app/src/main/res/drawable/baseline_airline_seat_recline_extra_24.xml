@@ -1,6 +1,6 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" 
     android:height="24dp" 
-    android:tint="#C94949" 
+    android:tint="#6b757d" 
     android:viewportHeight="64" 
     android:viewportWidth="64" 
     android:width="24dp">

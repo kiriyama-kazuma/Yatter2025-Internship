@@ -3,7 +3,7 @@
 
     <!-- スプラッシュスクリーン用のテーマ -->
     <style name="AppTheme.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenBackground">@color/yatter_light_gray</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/baseline_airline_seat_recline_extra_24</item>
         <item name="postSplashScreenTheme">@style/Theme.Yatter2025</item>
         <item name="windowSplashScreenAnimationDuration">1000</item>
@@ -11,7 +11,17 @@
 
     <!-- メインアプリケーションのテーマ -->
     <style name="Theme.Yatter2025" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- カスタムカラー設定などがあれば追加 -->
+        <!-- Monochrome color scheme -->
+        <item name="colorPrimary">@color/yatter_dark_gray</item>
+        <item name="colorPrimaryVariant">@color/yatter_very_dark</item>
+        <item name="colorSecondary">@color/yatter_medium_gray</item>
+        <item name="colorSecondaryVariant">@color/yatter_dark_gray</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorSurface">@color/yatter_light_gray</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnSecondary">@color/yatter_very_dark</item>
+        <item name="colorOnBackground">@color/yatter_very_dark</item>
+        <item name="colorOnSurface">@color/yatter_very_dark</item>
     </style>
 
 </resources>
