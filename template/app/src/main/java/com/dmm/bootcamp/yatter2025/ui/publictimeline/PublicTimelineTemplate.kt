@@ -36,6 +36,7 @@ fun PublicTimelineTemplate(
     onRefresh: () -> Unit,
     onClickPost: () -> Unit,
     onClickYweet: (String) -> Unit,
+    onClickUser: (String) -> Unit,
 ) {
     val pullRefreshState = rememberPullRefreshState(isRefreshing, onRefresh)
     Scaffold(
@@ -70,6 +71,7 @@ fun PublicTimelineTemplate(
                     YweetRow(
                         yweetBindingModel = item,
                         onClickYweet = onClickYweet,
+                        onClickUser = onClickUser,
                     )
                 }
             }
@@ -116,6 +118,7 @@ private fun PublicTimelineTemplatePreview() {
                 onRefresh = {},
                 onClickPost = {},
                 onClickYweet = {},
+                onClickUser = {},
             )
         }
     }

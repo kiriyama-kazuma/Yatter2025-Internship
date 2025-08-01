@@ -85,4 +85,16 @@ interface YatterApi {
   suspend fun getYweetById(
     @Path("id") id: String
   ): YweetJson
+
+  @POST("users/{username}/follow")
+  suspend fun followUser(
+    @Header("Authentication") token: String,
+    @Path("username") username: String
+  ): RelationshipJson
+
+  @POST("users/{username}/unfollow")
+  suspend fun unfollowUser(
+    @Header("Authentication") token: String,
+    @Path("username") username: String
+  ): RelationshipJson
 }

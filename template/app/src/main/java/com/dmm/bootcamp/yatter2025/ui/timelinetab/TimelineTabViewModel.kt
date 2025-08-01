@@ -38,6 +38,13 @@ class TimelineTabViewModel(
         _destination.value = null
     }
     
+    fun onClickUser(username: String) {
+        when (_uiState.value.selectedTab) {
+            TabType.HOME -> homeTimelineViewModel.onClickUser(username)
+            TabType.PUBLIC -> publicTimelineViewModel.onClickUser(username)
+        }
+    }
+
     fun getCurrentDestination(): StateFlow<Destination?> {
         return when (_uiState.value.selectedTab) {
             TabType.HOME -> homeTimelineViewModel.destination

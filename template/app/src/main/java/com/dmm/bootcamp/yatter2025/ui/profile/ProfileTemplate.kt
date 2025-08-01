@@ -28,6 +28,9 @@ import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.pullrefresh.PullRefreshIndicator
+import androidx.compose.material.pullrefresh.pullRefresh
+import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,11 +52,17 @@ fun ProfileTemplate(
     profile: ProfileBindingModel?,
     yweetList: List<YweetBindingModel>,
     isLoading: Boolean,
+    isRefreshing: Boolean,
     isError: Boolean,
+    isMyProfile: Boolean,
+    isFollowing: Boolean,
+    isFollowActionLoading: Boolean,
     onClickBack: () -> Unit,
     onRefresh: () -> Unit,
     onClickYweet: (String) -> Unit,
     onClickEdit: () -> Unit,
+    onClickFollow: () -> Unit,
+    onClickUnfollow: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -70,10 +79,13 @@ fun ProfileTemplate(
             )
         }
     ) { paddingValues ->
+        val pullRefreshState = rememberPullRefreshState(isRefreshing, onRefresh)
+         
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .pullRefresh(pullRefreshState)
         ) {
             when {
                 isLoading -> {
@@ -94,7 +106,12 @@ fun ProfileTemplate(
                         item {
                             ProfileContent(
                                 profile = profile,
+                                isMyProfile = isMyProfile,
+                                isFollowing = isFollowing,
+                                isFollowActionLoading = isFollowActionLoading,
                                 onClickEdit = onClickEdit,
+                                onClickFollow = onClickFollow,
+                                onClickUnfollow = onClickUnfollow,
                                 modifier = Modifier.fillMaxWidth()
                             )
                         }
@@ -140,6 +157,14 @@ fun ProfileTemplate(
                     }
                 }
             }
+            
+            PullRefreshIndicator(
+                refreshing = isRefreshing,
+                state = pullRefreshState,
+                modifier = Modifier.align(Alignment.TopCenter),
+                backgroundColor = MaterialTheme.colors.surface,
+                contentColor = MaterialTheme.colors.primary
+            )
         }
     }
 }
@@ -147,7 +172,12 @@ fun ProfileTemplate(
 @Composable
 private fun ProfileContent(
     profile: ProfileBindingModel,
+    isMyProfile: Boolean,
+    isFollowing: Boolean,
+    isFollowActionLoading: Boolean,
     onClickEdit: () -> Unit,
+    onClickFollow: () -> Unit,
+    onClickUnfollow: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -201,9 +231,30 @@ private fun ProfileContent(
                 )
             }
             
-            // 編集ボタン
-            Button(onClick = onClickEdit) {
-                Text("編集")
+            // 編集ボタンまたはフォローボタン
+            if (isMyProfile) {
+                Button(onClick = onClickEdit) {
+                    Text("編集")
+                }
+            } else {
+                if (isFollowActionLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(24.dp)
+                    )
+                } else if (isFollowing) {
+                    Button(
+                        onClick = onClickUnfollow,
+                        colors = androidx.compose.material.ButtonDefaults.buttonColors(
+                            backgroundColor = Color.LightGray
+                        )
+                    ) {
+                        Text("フォロー中", color = Color.Black)
+                    }
+                } else {
+                    Button(onClick = onClickFollow) {
+                        Text("フォロー")
+                    }
+                }
             }
         }
         
@@ -277,11 +328,17 @@ private fun ProfileTemplatePreview() {
                 ),
                 yweetList = emptyList(),
                 isLoading = false,
+                isRefreshing = false,
                 isError = false,
+                isMyProfile = true,
+                isFollowing = false,
+                isFollowActionLoading = false,
                 onClickBack = {},
                 onRefresh = {},
                 onClickYweet = {},
-                onClickEdit = {}
+                onClickEdit = {},
+                onClickFollow = {},
+                onClickUnfollow = {}
             )
         }
     }

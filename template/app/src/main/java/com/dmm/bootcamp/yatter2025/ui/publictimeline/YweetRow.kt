@@ -40,6 +40,7 @@ fun YweetRow(
     yweetBindingModel: YweetBindingModel,
     modifier: Modifier = Modifier,
     onClickYweet: (String) -> Unit = {},
+    onClickUser: (String) -> Unit = {},
 ) {
     Row(
         modifier = modifier
@@ -58,7 +59,9 @@ fun YweetRow(
         )
 
         AsyncImage(
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier
+                .size(48.dp)
+                .clickable { onClickUser(yweetBindingModel.username) },
             // ImageRequestを作成して、画像取得できていない状態のプレイスホルダー設定
             model = ImageRequest.Builder(context)
                 .data(yweetBindingModel.avatar)
@@ -88,6 +91,7 @@ fun YweetRow(
                 maxLines = 1, // 文字列が複数行にならないように指定
                 overflow = TextOverflow.Ellipsis, // はみ出した分を「...」で表現
                 fontWeight = FontWeight.Bold, // 文字を太字に
+                modifier = Modifier.clickable { onClickUser(yweetBindingModel.username) }
             )
 
             Text(text = yweetBindingModel.content)

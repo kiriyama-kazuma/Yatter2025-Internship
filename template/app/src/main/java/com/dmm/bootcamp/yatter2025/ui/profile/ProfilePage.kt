@@ -11,6 +11,7 @@ import org.koin.androidx.compose.getViewModel
 
 @Composable
 fun ProfilePage(
+    username: String? = null,
     profileViewModel: ProfileViewModel = getViewModel(),
 ) {
     val uiState by profileViewModel.uiState.collectAsStateWithLifecycle()
@@ -25,17 +26,23 @@ fun ProfilePage(
     }
     
     LifecycleEventEffect(event = Lifecycle.Event.ON_CREATE) {
-        profileViewModel.onCreate()
+        profileViewModel.onCreate(username)
     }
     
     ProfileTemplate(
         profile = uiState.profile,
         yweetList = uiState.yweetList,
         isLoading = uiState.isLoading,
+        isRefreshing = uiState.isRefreshing,
         isError = uiState.isError,
+        isMyProfile = uiState.isMyProfile,
+        isFollowing = uiState.isFollowing,
+        isFollowActionLoading = uiState.isFollowActionLoading,
         onClickBack = { navController.popBackStack() },
         onRefresh = profileViewModel::onRefresh,
         onClickYweet = profileViewModel::onClickYweet,
         onClickEdit = profileViewModel::onClickEdit,
+        onClickFollow = profileViewModel::onClickFollow,
+        onClickUnfollow = profileViewModel::onClickUnfollow,
     )
 }

@@ -152,11 +152,29 @@ class UserRepositoryImpl(
     TODO("Not yet implemented")
   }
 
-  override suspend fun follow(me: User, username: Username) {
-    TODO("Not yet implemented")
+  override suspend fun follow(me: User, username: Username): Unit = withContext(Dispatchers.IO) {
+    try {
+      yatterApi.followUser(
+        token = tokenProvider.provide(),
+        username = username.value
+      )
+      Log.d("UserRepositoryImpl", "Successfully followed user: ${username.value}")
+    } catch (e: Exception) {
+      Log.e("UserRepositoryImpl", "Failed to follow user: ${username.value}", e)
+      throw e
+    }
   }
 
-  override suspend fun unfollow(me: User, username: Username) {
-    TODO("Not yet implemented")
+  override suspend fun unfollow(me: User, username: Username): Unit = withContext(Dispatchers.IO) {
+    try {
+      yatterApi.unfollowUser(
+        token = tokenProvider.provide(),
+        username = username.value
+      )
+      Log.d("UserRepositoryImpl", "Successfully unfollowed user: ${username.value}")
+    } catch (e: Exception) {
+      Log.e("UserRepositoryImpl", "Failed to unfollow user: ${username.value}", e)
+      throw e
+    }
   }
 }

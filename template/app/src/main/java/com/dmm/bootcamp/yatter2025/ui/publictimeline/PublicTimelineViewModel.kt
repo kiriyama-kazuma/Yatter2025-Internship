@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.dmm.bootcamp.yatter2025.common.navigation.Destination
 import com.dmm.bootcamp.yatter2025.domain.repository.YweetRepository
 import com.dmm.bootcamp.yatter2025.ui.post.PostDestination
+import com.dmm.bootcamp.yatter2025.ui.profile.ProfileDestination
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.bindingmodel.converter.YweetConverter
 import com.dmm.bootcamp.yatter2025.ui.yweetdetail.YweetDetailDestination
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,6 +46,10 @@ class PublicTimelineViewModel(
 
     fun onClickYweet(yweetId: String) {
         _destination.value = YweetDetailDestination(yweetId)
+    }
+
+    fun onClickUser(username: String) {
+        _destination.value = ProfileDestination(username)
     }
 
     fun onCompleteNavigation() {

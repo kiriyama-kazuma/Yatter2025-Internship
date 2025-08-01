@@ -32,6 +32,7 @@ fun TimelineTabTemplate(
     onPublicRefresh: () -> Unit,
     onClickPost: () -> Unit,
     onClickYweet: (String) -> Unit,
+    onClickUser: (String) -> Unit,
     onClickProfile: () -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -70,24 +71,26 @@ fun TimelineTabTemplate(
         // タブコンテンツ
         when (selectedTab) {
             TabType.HOME -> {
-                HomeTimelineTemplate(
-                    yweetList = homeTimelineUiState.yweetList,
-                    isLoading = homeTimelineUiState.isLoading,
-                    isRefreshing = homeTimelineUiState.isRefreshing,
-                    onRefresh = onHomeRefresh,
-                    onClickPost = onClickPost,
-                    onClickYweet = onClickYweet,
-                )
+                                    HomeTimelineTemplate(
+                        yweetList = homeTimelineUiState.yweetList,
+                        isLoading = homeTimelineUiState.isLoading,
+                        isRefreshing = homeTimelineUiState.isRefreshing,
+                        onRefresh = onHomeRefresh,
+                        onClickPost = onClickPost,
+                        onClickYweet = onClickYweet,
+                        onClickUser = onClickUser,
+                    )
             }
             TabType.PUBLIC -> {
-                PublicTimelineTemplate(
-                    yweetList = publicTimelineUiState.yweetList,
-                    isLoading = publicTimelineUiState.isLoading,
-                    isRefreshing = publicTimelineUiState.isRefreshing,
-                    onRefresh = onPublicRefresh,
-                    onClickPost = onClickPost,
-                    onClickYweet = onClickYweet,
-                )
+                                    PublicTimelineTemplate(
+                        yweetList = publicTimelineUiState.yweetList,
+                        isLoading = publicTimelineUiState.isLoading,
+                        isRefreshing = publicTimelineUiState.isRefreshing,
+                        onRefresh = onPublicRefresh,
+                        onClickPost = onClickPost,
+                        onClickYweet = onClickYweet,
+                        onClickUser = onClickUser,
+                    )
             }
         }
     }
@@ -108,6 +111,7 @@ private fun TimelineTabTemplatePreview() {
                 onClickPost = {},
                 onClickYweet = {},
                 onClickProfile = {},
+                onClickUser = {},
             )
         }
     }

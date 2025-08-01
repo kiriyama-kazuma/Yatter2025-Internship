@@ -61,6 +61,10 @@ fun TimelineTabPage(
             TabType.HOME -> timelineTabViewModel.homeTimelineViewModel::onClickYweet
             TabType.PUBLIC -> timelineTabViewModel.publicTimelineViewModel::onClickYweet
         },
+        onClickUser = when (tabUiState.selectedTab) {
+            TabType.HOME -> timelineTabViewModel.homeTimelineViewModel::onClickUser
+            TabType.PUBLIC -> timelineTabViewModel.publicTimelineViewModel::onClickUser
+        },
         onClickProfile = timelineTabViewModel::onClickProfile,
     )
 }

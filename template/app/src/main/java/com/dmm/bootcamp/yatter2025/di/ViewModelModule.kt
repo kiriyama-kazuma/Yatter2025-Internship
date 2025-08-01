@@ -22,7 +22,7 @@ internal val viewModelModule = module {
   viewModel { PostViewModel(get(), get()) }
   viewModel { RegisterViewModel(get()) }
   viewModel { LoginViewModel(get()) }
-  viewModel { ProfileViewModel(get(), get()) }
+  viewModel { ProfileViewModel(get(), get(), get(), get(), get(), get()) }
   viewModel { EditProfileViewModel(get(), get()) }
   viewModel { (yweetId: String) -> YweetDetailViewModel(YweetId(yweetId), get()) }
 }

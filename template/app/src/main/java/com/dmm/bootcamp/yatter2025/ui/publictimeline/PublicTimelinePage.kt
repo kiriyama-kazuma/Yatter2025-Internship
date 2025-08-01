@@ -35,5 +35,6 @@ fun PublicTimelinePage(
         onRefresh = publicTimelineViewModel::onRefresh,
         onClickPost = publicTimelineViewModel::onClickPost,
         onClickYweet = publicTimelineViewModel::onClickYweet,
+        onClickUser = publicTimelineViewModel::onClickUser,
     )
 }

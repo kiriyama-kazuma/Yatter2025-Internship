@@ -35,5 +35,6 @@ fun HomeTimelinePage(
         onRefresh = homeTimelineViewModel::onRefresh,
         onClickPost = homeTimelineViewModel::onClickPost,
         onClickYweet = homeTimelineViewModel::onClickYweet,
+        onClickUser = homeTimelineViewModel::onClickUser,
     )
 } 
