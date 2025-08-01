@@ -11,6 +11,8 @@ import com.dmm.bootcamp.yatter2025.domain.service.GetLoginUserService
 import com.dmm.bootcamp.yatter2025.ui.editprofile.EditProfileDestination
 import com.dmm.bootcamp.yatter2025.ui.profile.bindingmodel.converter.UserConverter
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.bindingmodel.converter.YweetConverter
+import com.dmm.bootcamp.yatter2025.ui.userlist.UserListDestination
+import com.dmm.bootcamp.yatter2025.ui.userlist.UserListType
 import com.dmm.bootcamp.yatter2025.ui.yweetdetail.YweetDetailDestination
 import com.dmm.bootcamp.yatter2025.usecase.follow.FollowUserUseCase
 import com.dmm.bootcamp.yatter2025.usecase.follow.FollowUserUseCaseResult
@@ -150,6 +152,16 @@ class ProfileViewModel(
                 }
             }
         }
+    }
+    
+    fun onClickFollowing() {
+        val profile = uiState.value.profile ?: return
+        _destination.value = UserListDestination(UserListType.FOLLOWING, profile.username)
+    }
+    
+    fun onClickFollowers() {
+        val profile = uiState.value.profile ?: return
+        _destination.value = UserListDestination(UserListType.FOLLOWERS, profile.username)
     }
     
     fun onCompleteNavigation() {

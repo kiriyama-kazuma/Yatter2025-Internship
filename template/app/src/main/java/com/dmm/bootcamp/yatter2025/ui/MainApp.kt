@@ -17,6 +17,7 @@ import com.dmm.bootcamp.yatter2025.ui.profile.ProfileDestination
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineDestination
 import com.dmm.bootcamp.yatter2025.ui.register.RegisterDestination
 import com.dmm.bootcamp.yatter2025.ui.timelinetab.TimelineTabDestination
+import com.dmm.bootcamp.yatter2025.ui.userlist.UserListDestination
 import com.dmm.bootcamp.yatter2025.ui.yweetdetail.YweetDetailDestination
 import org.koin.androidx.compose.getViewModel
 
@@ -54,6 +55,7 @@ fun MainApp(
                 ProfileDestination.createNode(this)
                 EditProfileDestination.createNode(this)
                 YweetDetailDestination.createNode(this)
+                UserListDestination.createNode(this)
             }
         }
     }

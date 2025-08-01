@@ -144,12 +144,30 @@ class UserRepositoryImpl(
     updatedUser
   }
 
-  override suspend fun followings(): List<User> {
-    TODO("Not yet implemented")
+  override suspend fun followings(): List<User> = withContext(Dispatchers.IO) {
+    try {
+      val loginUser = getLoginUsernameService.execute()
+        ?: throw IllegalStateException("User not logged in")
+      
+      val userJsonList = yatterApi.getFollowings(username = loginUser.value)
+      userJsonList.map { UserConverter.convertToDomainModel(it) }
+    } catch (e: Exception) {
+      Log.e("UserRepositoryImpl", "Failed to get followings", e)
+      emptyList()
+    }
   }
 
-  override suspend fun followers(): List<User> {
-    TODO("Not yet implemented")
+  override suspend fun followers(): List<User> = withContext(Dispatchers.IO) {
+    try {
+      val loginUser = getLoginUsernameService.execute()
+        ?: throw IllegalStateException("User not logged in")
+      
+      val userJsonList = yatterApi.getFollowers(username = loginUser.value)
+      userJsonList.map { UserConverter.convertToDomainModel(it) }
+    } catch (e: Exception) {
+      Log.e("UserRepositoryImpl", "Failed to get followers", e)
+      emptyList()
+    }
   }
 
   override suspend fun follow(me: User, username: Username): Unit = withContext(Dispatchers.IO) {

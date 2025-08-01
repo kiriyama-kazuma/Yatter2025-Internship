@@ -1,5 +1,6 @@
 package com.dmm.bootcamp.yatter2025.ui.profile
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -63,6 +64,8 @@ fun ProfileTemplate(
     onClickEdit: () -> Unit,
     onClickFollow: () -> Unit,
     onClickUnfollow: () -> Unit,
+    onClickFollowing: () -> Unit,
+    onClickFollowers: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -112,6 +115,8 @@ fun ProfileTemplate(
                                 onClickEdit = onClickEdit,
                                 onClickFollow = onClickFollow,
                                 onClickUnfollow = onClickUnfollow,
+                                onClickFollowing = onClickFollowing,
+                                onClickFollowers = onClickFollowers,
                                 modifier = Modifier.fillMaxWidth()
                             )
                         }
@@ -178,6 +183,8 @@ private fun ProfileContent(
     onClickEdit: () -> Unit,
     onClickFollow: () -> Unit,
     onClickUnfollow: () -> Unit,
+    onClickFollowing: () -> Unit,
+    onClickFollowers: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -278,7 +285,8 @@ private fun ProfileContent(
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.clickable { onClickFollowing() }
             ) {
                 Text(
                     text = "${profile.followingCount}",
@@ -293,7 +301,8 @@ private fun ProfileContent(
             }
             
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.clickable { onClickFollowers() }
             ) {
                 Text(
                     text = "${profile.followerCount}",
@@ -338,7 +347,9 @@ private fun ProfileTemplatePreview() {
                 onClickYweet = {},
                 onClickEdit = {},
                 onClickFollow = {},
-                onClickUnfollow = {}
+                onClickUnfollow = {},
+                onClickFollowing = {},
+                onClickFollowers = {}
             )
         }
     }

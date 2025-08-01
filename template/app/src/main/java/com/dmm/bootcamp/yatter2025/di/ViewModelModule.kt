@@ -10,6 +10,8 @@ import com.dmm.bootcamp.yatter2025.ui.profile.ProfileViewModel
 import com.dmm.bootcamp.yatter2025.ui.publictimeline.PublicTimelineViewModel
 import com.dmm.bootcamp.yatter2025.ui.register.RegisterViewModel
 import com.dmm.bootcamp.yatter2025.ui.timelinetab.TimelineTabViewModel
+import com.dmm.bootcamp.yatter2025.ui.userlist.UserListType
+import com.dmm.bootcamp.yatter2025.ui.userlist.UserListViewModel
 import com.dmm.bootcamp.yatter2025.ui.yweetdetail.YweetDetailViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
@@ -25,4 +27,7 @@ internal val viewModelModule = module {
   viewModel { ProfileViewModel(get(), get(), get(), get(), get(), get()) }
   viewModel { EditProfileViewModel(get(), get()) }
   viewModel { (yweetId: String) -> YweetDetailViewModel(YweetId(yweetId), get()) }
+  viewModel { (listType: UserListType, targetUsername: String) -> 
+    UserListViewModel(get(), get(), listType, targetUsername) 
+  }
 }

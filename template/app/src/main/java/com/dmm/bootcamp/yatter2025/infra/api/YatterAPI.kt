@@ -97,4 +97,17 @@ interface YatterApi {
     @Header("Authentication") token: String,
     @Path("username") username: String
   ): RelationshipJson
+
+  @GET("users/{username}/following")
+  suspend fun getFollowings(
+    @Path("username") username: String,
+    @Query("limit") limit: Int = 40
+  ): List<UserJson>
+
+  @GET("users/{username}/followers")
+  suspend fun getFollowers(
+    @Path("username") username: String,
+    @Query("offset") offset: Int = 0,
+    @Query("limit") limit: Int = 40
+  ): List<UserJson>
 }

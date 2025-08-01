@@ -44,5 +44,7 @@ fun ProfilePage(
         onClickEdit = profileViewModel::onClickEdit,
         onClickFollow = profileViewModel::onClickFollow,
         onClickUnfollow = profileViewModel::onClickUnfollow,
+        onClickFollowing = profileViewModel::onClickFollowing,
+        onClickFollowers = profileViewModel::onClickFollowers,
     )
 }
